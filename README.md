@@ -1,6 +1,6 @@
 # A5：CIFAR-10 CNN-VAE
 
-阶段 1 已通过审查（`810eac3`）；阶段 2 在相同模型和损失上开展 CNN-VAE 正式实验。未实现 CVAE、GAN 或 FID/KID。阶段 1 原始证据保留。
+阶段 1 已通过审查（`810eac3`）；阶段 2 使用相同模型和损失完成100 epoch CNN-VAE正式实验，CPU耗时36分40秒。未实现 CVAE、GAN 或 FID/KID。阶段 1 原始证据保留。
 
 ## 结构
 
@@ -58,6 +58,8 @@ $a5Python = '.venv/Scripts/python.exe'
 阶段 1 真实测试和指标见 [阶段记录](experiments/stage1/STAGE1_REPORT.md)。阶段 1 的 `scripts/train_vae.py` 仍保留原 smoke 限制。
 
 ## 阶段 2 正式实验
+
+实际结果见 [阶段 2 总结](experiments/stage2/STAGE2_SUMMARY.md)：最佳为epoch96，验证采样负ELBO **45.8312**、KL **11.8791**，活跃维度 **16/128**。最终epoch100验证负ELBO **46.0253**。重构与生成保留粗略颜色/布局，仍明显模糊；未见全面后验坍塌证据，潜在利用集中。没有官方测试集模型评价或FID/KID结果。
 
 正式入口 `scripts/train_vae_formal.py` 使用 `configs/vae_formal.json`：45000/5000、100 epoch、batch128、latent128、hidden512、Adam lr=1e-3、beta=1、seed42，CPU4线程，2小时训练预算。正式入口不加载官方测试集，不接受自动下载。使用已有数据缓存，例如：
 

@@ -36,5 +36,5 @@ $a5Python = '../A4-pca-autoencoder/.venv/Scripts/python.exe'
 ## 准备验证
 
 - 首次单元回归11 passed / 1 skipped（尚无 formal smoke 产物）；随后实际完成2 epoch真实数据 smoke（1024/256），测试 best/final、指标重载一致性与图像输出后，完整12项测试全部通过，见 tests.log。
-- 模型结构和损失源码无修改。正式结果完成后另写简洁 STAGE2_SUMMARY.md，负结果同样保留。
+- 模型结构和损失源码无修改。正式实验已完成100 epoch，实际结果、局限和下一步见 [STAGE2_SUMMARY.md](STAGE2_SUMMARY.md)，负结果同样保留。
 - `scripts/analyze_vae_run.py` 为离线整理入口：不访问数据集，核验 epoch/step、指标归约与最优轮次、checkpoint/原运行源码字节哈希、权重有限性、CSV/JSON一致性和PNG完整性，输出 `artifact_verification.json` 与 `figures/latent_statistics.png`。已在真实 smoke 产物上通过，见 smoke_artifact_verification.log；正式结果使用同一入口核验。

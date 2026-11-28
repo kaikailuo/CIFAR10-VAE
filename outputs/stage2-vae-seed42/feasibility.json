@@ -1,0 +1,6 @@
+{
+  "first_epoch_seconds": 17.725892299960833,
+  "projected_100_epoch_seconds": 1772.5892299960833,
+  "remaining_budget_seconds": 7151.404228399973,
+  "note": "Projection only; includes train and dual validation, excludes checkpoint/figures overhead."
+}
