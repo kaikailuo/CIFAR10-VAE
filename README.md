@@ -1,6 +1,6 @@
-# A5：CNN-VAE 阶段 1
+# A5：CIFAR-10 CNN-VAE
 
-当前仅完成基础 CNN-VAE 的正确性与小规模可行性验证，等待阶段验收。未实现 CVAE、GAN、FID/KID，也未启动正式训练。
+阶段 1 已通过审查（`810eac3`）；阶段 2 在相同模型和损失上开展 CNN-VAE 正式实验。未实现 CVAE、GAN 或 FID/KID。阶段 1 原始证据保留。
 
 ## 结构
 
@@ -55,4 +55,19 @@ $a5Python = '.venv/Scripts/python.exe'
 
 训练忽略类别标签；验证 `model.eval()` 且使用 `z=mu`。先验生成要求 `model.eval()`。使用 ReLU，不使用 BatchNorm，避免小 batch 的统计差异。loss 是逐图像像素/潜变量求和后取 batch 平均，三项使用同一口径。固定种子 42、Adam 1e-3、beta=1；未使用 warm-up 或调参。
 
-真实测试和指标见 [阶段记录](experiments/stage1/STAGE1_REPORT.md)。正式训练入口与最佳 checkpoint、重构图及曲线等正式产物将在阶段 2 验收后补齐；不要放宽当前 smoke 限制来启动正式训练。
+阶段 1 真实测试和指标见 [阶段记录](experiments/stage1/STAGE1_REPORT.md)。阶段 1 的 `scripts/train_vae.py` 仍保留原 smoke 限制。
+
+## 阶段 2 正式实验
+
+正式入口 `scripts/train_vae_formal.py` 使用 `configs/vae_formal.json`：45000/5000、100 epoch、batch128、latent128、hidden512、Adam lr=1e-3、beta=1、seed42，CPU4线程，2小时训练预算。正式入口不加载官方测试集，不接受自动下载。使用已有数据缓存，例如：
+
+```powershell
+$a5Python = '.venv/Scripts/python.exe'
+& $a5Python scripts/train_vae_formal.py --config configs/vae_formal.json --data-root data/cifar10 --output outputs/my-formal-run
+```
+
+该入口也支持独立 smoke 验证，使用 `--smoke --config configs/vae_smoke.json` 与新的输出目录；不会覆盖原运行。可用 `--formal-smoke-output <目录>` 启用 checkpoint/图像/指标重载集成回归测试。
+
+验证每轮固定 seed43 后验采样一次估计负 ELBO，`validation_total` 用于选择 best；posterior mean 重构误差单独记录为 `validation_mean_reconstruction`，不用于模型选择。均省略高斯固定常数。不要将阶段 1 的 posterior mean 验证总损失与阶段 2 的采样负 ELBO直接比较。
+
+正式证据在 `outputs/stage2-vae-seed42/`，回归 smoke 在 `outputs/stage2-regression-smoke/`。保存配置、环境和源码哈希、split哈希、训练日志/CSV、best/final 验证及逐维潜在统计、训练曲线、固定种子先验图与重构对照。重构网格每8列的三行依次为原图、均值重构、采样重构。活跃维度定义为验证集 Var(mu)>0.01，仅作诊断。权重 `checkpoints/best.pt` 与 `final.pt` 保留本地并忽略；其他自定义运行目录默认忽略。运行方法、预算与指标定义见 [阶段 2 执行记录](experiments/stage2/PROTOCOL.md)。

@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\courseProjects\NN-DL-Experiments\tasks\A4-pca-autoencoder\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\courseProjects\NN-DL-Experiments\tasks\A5-CVAE-CIFAR10
+configfile: pytest.ini
+collecting ... collected 12 items
+
+tests/test_formal.py::test_validation_fixed_noise_weighting_and_rng_isolation PASSED
+tests/test_formal.py::test_validation_statistics_have_known_reference PASSED
+tests/test_formal.py::test_deadline_and_empty_loader PASSED
+tests/test_formal.py::test_formal_smoke_artifacts SKIPPED (No formal...)
+tests/test_vae.py::test_real_data_split_and_batch 
+DATA_EVIDENCE={"seed": 42, "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"], "preprocessing": "ToTensor only; uint8 / 255; no augmentation", "train_count": 45000, "validation_count": 5000, "train_class_counts": [4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500], "validation_class_counts": [500, 500, 500, 500, 500, 500, 500, 500, 500, 500], "train_indices_sha256": "7e4256183a929d901b4d58ed6d3cf92959fbfd361ff86c668ff9d57edac75266", "validation_indices_sha256": "e205673867bbc0ac46124bb02c6c3500c9fb380ea1a76a41c9bac10ba2ef5745", "test_count": 10000, "test_class_counts": [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000], "batch_shape": [128, 3, 32, 32], "batch_range": [0.0, 1.0], "test_usage": "counts/labels/integrity only; no evaluation or tuning"}
+PASSED
+tests/test_vae.py::test_encoder_and_actual_spatial_shapes 
+ENCODER_SHAPES=[[2, 32, 16, 16], [2, 64, 8, 8], [2, 128, 4, 4], [2, 256, 2, 2]]
+PASSED
+tests/test_vae.py::test_decoder_shapes_and_range 
+DECODER_SHAPES=[[2, 128, 4, 4], [2, 64, 8, 8], [2, 32, 16, 16], [2, 3, 32, 32]]
+PASSED
+tests/test_vae.py::test_loss_exact_reduction_and_finite PASSED
+tests/test_vae.py::test_gradients_all_finite PASSED
+tests/test_vae.py::test_prior_generation PASSED
+tests/test_vae.py::test_one_update_changes_parameters_and_loss 
+UPDATE_EVIDENCE: posterior_mean_loss_before=129.45762634277344, after=129.34487915039062
+PASSED
+tests/test_vae.py::test_reparameterization_and_mode PASSED
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_formal.py:78: No formal-entry smoke artifacts supplied
+======================== 11 passed, 1 skipped in 2.65s ========================

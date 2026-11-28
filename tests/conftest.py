@@ -14,3 +14,4 @@ def reproducible():
 
 def pytest_addoption(parser):
     parser.addoption('--data-root', required=True)
+    parser.addoption('--formal-smoke-output', default=None)

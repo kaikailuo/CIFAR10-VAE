@@ -1,0 +1,28 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "D:\\Projects\\courseProjects\\NN-DL-Experiments\\tasks\\A4-pca-autoencoder\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "cuda_available": false,
+  "cuda_build": null,
+  "device": "cpu",
+  "threads": 4,
+  "deterministic_algorithms": true,
+  "disk_free_bytes": 345117507584,
+  "git_head": "810eac3aa1922e69c6cf35c669e7dca823a29260",
+  "git_status": " M .gitignore\n M requirements.txt\n M src/training/trainer.py\n M tests/conftest.py\n?? configs/vae_formal.json\n?? experiments/stage2/\n?? outputs/stage2-regression-smoke/\n?? scripts/train_vae_formal.py\n?? src/training/evaluation.py\n?? src/utils/visualization.py\n?? tests/test_formal.py\n",
+  "source_sha256": {
+    "src/models/vae.py": "6b1b8f5c79cf75ff88b52269b5368da319f53b3530ae70bd5ae285da0b7fa4ca",
+    "src/losses/vae_loss.py": "99dabc1d3bdf57417324461a60a287aedc3d4e734508312d8f1bd132132c2b33",
+    "src/data/cifar10.py": "deff0a21e2746eb684b57448f94e46efa2a20974f93545639894bf605be590d4",
+    "src/training/trainer.py": "7339294b03b88836c15d1cef2266fa54d45fe1363c402a9357c58957e7cdc6e7",
+    "src/training/evaluation.py": "5e4e4cd59fcd3ddad2ccad855a5cf0943a7259aa3643c56afd6e2efbbe751a9c",
+    "src/utils/seed.py": "c69d672655a026670a4849f1f3f1ddb60de0473eed9d65435dbfa97c0499532e",
+    "src/utils/visualization.py": "0e22b66f0e71d0a1262431cce43ce98396af8176d8014a11ce82b82da067c160",
+    "scripts/train_vae_formal.py": "65c6f09c1022d5f04fbc2b7545545cbe489c0e6a709835eaebb6a0b64a08699b",
+    "configs/vae_smoke.json": "f042607bdcb586b7d516402875f8f830dd91daf0f3fab445684cd260c90da045"
+  }
+}
