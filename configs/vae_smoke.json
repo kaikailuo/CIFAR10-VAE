@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "latent_dim": 128,
+  "hidden_dim": 512,
+  "batch_size": 128,
+  "epochs": 2,
+  "train_size": 1024,
+  "val_size": 256,
+  "learning_rate": 0.001,
+  "beta": 1.0,
+  "threads": 4,
+  "device": "cpu",
+  "num_workers": 0,
+  "sample_count": 64
+}
