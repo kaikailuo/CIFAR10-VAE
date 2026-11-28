@@ -1,14 +1,17 @@
 import torch
+import time
 from src.losses.vae_loss import vae_loss
 
 
-def run_epoch(model, loader, device, beta=1.0, optimizer=None):
+def run_epoch(model, loader, device, beta=1.0, optimizer=None, deadline=None):
     training = optimizer is not None
     model.train(training)
     totals = dict.fromkeys(['total', 'reconstruction', 'kl'], 0.0)
     count = 0
     with torch.set_grad_enabled(training):
         for x, _labels in loader:  # Labels are deliberately never passed to the model.
+            if deadline is not None and time.perf_counter() >= deadline:
+                raise TimeoutError('Training reached run deadline')
             x = x.to(device)
             if training:
                 optimizer.zero_grad(set_to_none=True)

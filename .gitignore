@@ -9,6 +9,8 @@ __pycache__/
 /data/
 /outputs/*
 !/outputs/stage1-smoke/
+!/outputs/stage2-regression-smoke/
+!/outputs/stage2-vae-seed42/
 checkpoints/
 *.pt
 *.pth
