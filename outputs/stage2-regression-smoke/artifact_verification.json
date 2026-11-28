@@ -1,0 +1,33 @@
+{
+  "verified": true,
+  "completed_epochs": 2,
+  "optimizer_steps": 16,
+  "best_epoch": 2,
+  "finite_metrics": true,
+  "source_hashes_match": true,
+  "checkpoint_hashes_match": true,
+  "test_set_used": false,
+  "png_count": 8,
+  "latent_diagnostics": {
+    "best": {
+      "epoch": 2,
+      "active_units": 0,
+      "kl_dimensions_gt_0_01": 0,
+      "kl_dimensions_gt_0_1": 0,
+      "kl_dimensions_gt_1": 0,
+      "top5_kl_fraction": 0.1701552762081757,
+      "top10_kl_fraction": 0.2819861736949179,
+      "mean_aggregate_variance": 0.996429493062038
+    },
+    "final": {
+      "epoch": 2,
+      "active_units": 0,
+      "kl_dimensions_gt_0_01": 0,
+      "kl_dimensions_gt_0_1": 0,
+      "kl_dimensions_gt_1": 0,
+      "top5_kl_fraction": 0.1701552762081757,
+      "top10_kl_fraction": 0.2819861736949179,
+      "mean_aggregate_variance": 0.996429493062038
+    }
+  }
+}

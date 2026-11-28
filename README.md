@@ -71,3 +71,11 @@ $a5Python = '.venv/Scripts/python.exe'
 验证每轮固定 seed43 后验采样一次估计负 ELBO，`validation_total` 用于选择 best；posterior mean 重构误差单独记录为 `validation_mean_reconstruction`，不用于模型选择。均省略高斯固定常数。不要将阶段 1 的 posterior mean 验证总损失与阶段 2 的采样负 ELBO直接比较。
 
 正式证据在 `outputs/stage2-vae-seed42/`，回归 smoke 在 `outputs/stage2-regression-smoke/`。保存配置、环境和源码哈希、split哈希、训练日志/CSV、best/final 验证及逐维潜在统计、训练曲线、固定种子先验图与重构对照。重构网格每8列的三行依次为原图、均值重构、采样重构。活跃维度定义为验证集 Var(mu)>0.01，仅作诊断。权重 `checkpoints/best.pt` 与 `final.pt` 保留本地并忽略；其他自定义运行目录默认忽略。运行方法、预算与指标定义见 [阶段 2 执行记录](experiments/stage2/PROTOCOL.md)。
+
+训练结束后，在任务目录运行离线整理（需本地 checkpoint 及原运行源码）：
+
+```powershell
+& $a5Python scripts/analyze_vae_run.py --output outputs/stage2-vae-seed42
+```
+
+该命令不读取数据集，核验指标、哈希、逐维CSV和图像，保存 `artifact_verification.json` 以及最佳/最终模型的逐维潜在诊断图 `figures/latent_statistics.png`。

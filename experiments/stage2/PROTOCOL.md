@@ -28,6 +28,7 @@ $a5Python = '../A4-pca-autoencoder/.venv/Scripts/python.exe'
 & $a5Python scripts/train_vae_formal.py --smoke --config configs/vae_smoke.json --data-root ../A4-pca-autoencoder/data/cifar10 --output outputs/stage2-regression-smoke
 & $a5Python -m pytest -c pytest.ini -v -s tests --data-root ../A4-pca-autoencoder/data/cifar10 --formal-smoke-output outputs/stage2-regression-smoke --basetemp .test-tmp-stage2-regression
 & $a5Python scripts/train_vae_formal.py --config configs/vae_formal.json --data-root ../A4-pca-autoencoder/data/cifar10 --output outputs/stage2-vae-seed42
+& $a5Python scripts/analyze_vae_run.py --output outputs/stage2-vae-seed42
 ```
 
 新机器安装 requirements.txt 后改用自己的解释器与数据缓存；两类输出目录已有时均拒绝覆盖，复跑需使用新目录。阶段 1 smoke 入口及配置仍独立保留。原测试中的官方测试集访问仅限原有数量/标签/完整性回归检查，不输入模型、不选择或调参。
@@ -36,3 +37,4 @@ $a5Python = '../A4-pca-autoencoder/.venv/Scripts/python.exe'
 
 - 首次单元回归11 passed / 1 skipped（尚无 formal smoke 产物）；随后实际完成2 epoch真实数据 smoke（1024/256），测试 best/final、指标重载一致性与图像输出后，完整12项测试全部通过，见 tests.log。
 - 模型结构和损失源码无修改。正式结果完成后另写简洁 STAGE2_SUMMARY.md，负结果同样保留。
+- `scripts/analyze_vae_run.py` 为离线整理入口：不访问数据集，核验 epoch/step、指标归约与最优轮次、checkpoint/原运行源码字节哈希、权重有限性、CSV/JSON一致性和PNG完整性，输出 `artifact_verification.json` 与 `figures/latent_statistics.png`。已在真实 smoke 产物上通过，见 smoke_artifact_verification.log；正式结果使用同一入口核验。
