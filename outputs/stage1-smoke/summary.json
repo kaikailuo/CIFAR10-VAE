@@ -1,0 +1,15 @@
+{
+  "wall_seconds": 2.6190468999557197,
+  "optimizer_steps": 16,
+  "sample_shape": [
+    64,
+    3,
+    32,
+    32
+  ],
+  "sample_range": [
+    0.2711902856826782,
+    0.5289135575294495
+  ],
+  "checkpoint_bytes": 26043473
+}

@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "D:\\Projects\\courseProjects\\NN-DL-Experiments\\tasks\\A4-pca-autoencoder\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "numpy": "2.5.5",
+  "cuda_build": null,
+  "cuda_available": false,
+  "cudnn": null,
+  "device": "cpu",
+  "threads": 4,
+  "disk_free_bytes": 345217310720,
+  "deterministic_algorithms": true,
+  "gpu": "CUDA unavailable; see host_environment.txt"
+}

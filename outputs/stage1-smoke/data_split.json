@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "preprocessing": "ToTensor only; uint8 / 255; no augmentation",
+  "train_count": 45000,
+  "validation_count": 5000,
+  "train_class_counts": [
+    4500,
+    4500,
+    4500,
+    4500,
+    4500,
+    4500,
+    4500,
+    4500,
+    4500,
+    4500
+  ],
+  "validation_class_counts": [
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500,
+    500
+  ],
+  "train_indices_sha256": "7e4256183a929d901b4d58ed6d3cf92959fbfd361ff86c668ff9d57edac75266",
+  "validation_indices_sha256": "e205673867bbc0ac46124bb02c6c3500c9fb380ea1a76a41c9bac10ba2ef5745",
+  "smoke_train_class_counts": [
+    90,
+    114,
+    95,
+    99,
+    103,
+    135,
+    97,
+    96,
+    98,
+    97
+  ],
+  "smoke_validation_class_counts": [
+    21,
+    26,
+    28,
+    24,
+    20,
+    26,
+    27,
+    29,
+    24,
+    31
+  ]
+}

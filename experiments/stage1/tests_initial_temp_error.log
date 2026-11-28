@@ -1,0 +1,150 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\courseProjects\NN-DL-Experiments\tasks\A4-pca-autoencoder\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\courseProjects\NN-DL-Experiments\tasks\A4-pca-autoencoder
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+..\A4-pca-autoencoder\test_vae.py::test_real_data_split_and_batch 
+DATA_EVIDENCE={"seed": 42, "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"], "preprocessing": "ToTensor only; uint8 / 255; no augmentation", "train_count": 45000, "validation_count": 5000, "train_class_counts": [4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500, 4500], "validation_class_counts": [500, 500, 500, 500, 500, 500, 500, 500, 500, 500], "train_indices_sha256": "7e4256183a929d901b4d58ed6d3cf92959fbfd361ff86c668ff9d57edac75266", "validation_indices_sha256": "e205673867bbc0ac46124bb02c6c3500c9fb380ea1a76a41c9bac10ba2ef5745", "test_count": 10000, "test_class_counts": [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000], "batch_shape": [128, 3, 32, 32], "batch_range": [0.0, 1.0], "test_usage": "counts/labels/integrity only; no evaluation or tuning"}
+PASSED
+..\A4-pca-autoencoder\test_vae.py::test_encoder_and_actual_spatial_shapes 
+ENCODER_SHAPES=[[2, 32, 16, 16], [2, 64, 8, 8], [2, 128, 4, 4], [2, 256, 2, 2]]
+PASSED
+..\A4-pca-autoencoder\test_vae.py::test_decoder_shapes_and_range 
+DECODER_SHAPES=[[2, 128, 4, 4], [2, 64, 8, 8], [2, 32, 16, 16], [2, 3, 32, 32]]
+PASSED
+..\A4-pca-autoencoder\test_vae.py::test_loss_exact_reduction_and_finite PASSED
+..\A4-pca-autoencoder\test_vae.py::test_gradients_all_finite PASSED
+..\A4-pca-autoencoder\test_vae.py::test_prior_generation ERROR
+..\A4-pca-autoencoder\test_vae.py::test_one_update_changes_parameters_and_loss 
+UPDATE_EVIDENCE: posterior_mean_loss_before=129.45762634277344, after=129.34487915039062
+PASSED
+..\A4-pca-autoencoder\test_vae.py::test_reparameterization_and_mode PASSED
+
+=================================== ERRORS ====================================
+___________________ ERROR at setup of test_prior_generation ___________________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_and_report.<locals>.<lambda> at 0x000001D7FD9F6340>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -> CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+>           result: TResult | None = func()
+                                     ^^^^^^
+
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\runner.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\runner.py:250: in <lambda>
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+..\A4-pca-autoencoder\.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\logging.py:871: in pytest_runtest_setup
+    yield
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\capture.py:901: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\runner.py:536: in setup
+    col.setup()
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\python.py:1801: in setup
+    self._request._fillfixtures()
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\fixtures.py:877: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\fixtures.py:701: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\fixtures.py:797: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\fixtures.py:1301: in execute
+    result: FixtureValue = ihook.pytest_fixture_setup(
+..\A4-pca-autoencoder\.venv\Lib\site-packages\pluggy\_caller.py:197: in __call__
+    return self._hookexec(
+..\A4-pca-autoencoder\.venv\Lib\site-packages\pluggy\_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\fixtures.py:1407: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\fixtures.py:1067: in call_fixture_func
+    fixture_result = next(generator)
+                     ^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\tmpdir.py:338: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\tmpdir.py:325: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\tmpdir.py:138: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\tmpdir.py:118: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\tmpdir.py:253: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\pathlib.py:464: in make_numbered_dir_with_cleanup
+    raise e
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\pathlib.py:445: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/kaikailuo/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{bc45fbb9-57b6-4996-ac51-8cf78121ea93}/Temp/pytest-of-kaikailuo')
+prefix = 'pytest-', mode = 448
+
+    def make_numbered_dir(root: Path, prefix: str, mode: int = 0o700) -> Path:
+        """Create a directory with an increased number as suffix for the given prefix."""
+        for i in range(10):
+            # try up to 10 times to create the directory
+            max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+            new_number = max_existing + 1
+            new_path = root.joinpath(f"{prefix}{new_number}")
+            try:
+                new_path.mkdir(mode=mode)
+            except Exception:
+                pass
+            else:
+                _force_symlink(root, prefix + "current", new_path)
+                return new_path
+        else:
+>           raise OSError(
+                "could not create numbered dir with prefix "
+                f"{prefix} in {root} after 10 tries"
+            )
+E           OSError: could not create numbered dir with prefix pytest- in C:\Users\kaikailuo\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{bc45fbb9-57b6-4996-ac51-8cf78121ea93}\Temp\pytest-of-kaikailuo after 10 tries
+
+..\A4-pca-autoencoder\.venv\Lib\site-packages\_pytest\pathlib.py:283: OSError
+=========================== short test summary info ===========================
+ERROR ..\A4-pca-autoencoder\test_vae.py::test_prior_generation - OSError: cou...
+========================= 7 passed, 1 error in 3.55s ==========================

@@ -1,0 +1,24 @@
+[
+  {
+    "DriverDesc": "Intel(R) Arc(TM) B390 GPU",
+    "DriverVersion": "32.0.101.8359",
+    "HardwareInformation.MemorySize": [
+      0,
+      240,
+      255,
+      127
+    ],
+    "HardwareInformation.qwMemorySize": null
+  },
+  {
+    "DriverDesc": null,
+    "DriverVersion": null,
+    "HardwareInformation.MemorySize": null,
+    "HardwareInformation.qwMemorySize": null
+  }
+]
+
+Used : 467821215744
+Free : 345191133184
+
+

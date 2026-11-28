@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "latent_dim": 128,
+  "hidden_dim": 512,
+  "batch_size": 128,
+  "epochs": 2,
+  "train_size": 1024,
+  "val_size": 256,
+  "learning_rate": 0.001,
+  "beta": 1.0,
+  "threads": 4,
+  "device": "cpu",
+  "num_workers": 0,
+  "sample_count": 64,
+  "data_root": "D:\\Projects\\courseProjects\\NN-DL-Experiments\\tasks\\A4-pca-autoencoder\\data\\cifar10",
+  "train_reconstruction": "sampled posterior (reparameterization)",
+  "validation_reconstruction": "deterministic posterior mean",
+  "test_set_used": false,
+  "command": "D:\\Projects\\courseProjects\\NN-DL-Experiments\\tasks\\A4-pca-autoencoder\\.venv\\Scripts\\python.exe scripts/train_vae.py --config configs/vae_smoke.json --data-root ../A4-pca-autoencoder/data/cifar10 --output outputs/stage1-smoke",
+  "purpose": "stage1 correctness smoke; not formal performance"
+}

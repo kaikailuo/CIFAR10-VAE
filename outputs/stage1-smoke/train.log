@@ -1,0 +1,3 @@
+train=sampled posterior; validation=posterior mean; per-image sums then batch mean
+{"epoch": 1, "global_step": 8, "learning_rate": 0.001, "seconds": 0.849365999980364, "train_total": 100.55229187011719, "train_reconstruction": 100.5177526473999, "train_kl": 0.03453884122427553, "validation_total": 98.22692489624023, "validation_reconstruction": 98.21366500854492, "validation_kl": 0.013265232089906931}
+{"epoch": 2, "global_step": 16, "learning_rate": 0.001, "seconds": 0.789332700020168, "train_total": 98.58616733551025, "train_reconstruction": 98.57031917572021, "train_kl": 0.015848261187784374, "validation_total": 98.30218887329102, "validation_reconstruction": 98.28802490234375, "validation_kl": 0.014157691970467567}
